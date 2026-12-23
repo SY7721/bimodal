@@ -1,4 +1,3 @@
-
 function S5 = telegraph(parameter, N1)
 
  lam=parameter(1); gamma=parameter(2); nu=parameter(3); delta = 1;

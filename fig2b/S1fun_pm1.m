@@ -1,5 +1,5 @@
 function S1 = S1fun_pm1(b)
-%%%%¼«´óËÆÈ»
+%%%%æå¤§ä¼¼ç„¶
 
 
 global tdata xdata  tt
@@ -51,7 +51,7 @@ end
 % end
 
 
-%% ÊıÖµ¼ÆËã
+%% æ•°å€¼è®¡ç®—
 
 %% plot result of the integration
 % figure(1)
@@ -61,7 +61,7 @@ end
 %  hold off
 % drawnow
 
-%%¼«´óËÆÈ»
+%%æå¤§ä¼¼ç„¶
 S1 = 0;
 for i = 1:length(tdata)
        S1 = S1 - tt(i).*log(x(i)+(1e-17));

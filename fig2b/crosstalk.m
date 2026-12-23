@@ -1,4 +1,3 @@
-
 function S11 = crosstalk(parameter, N1)
 
 lam1=parameter(1); lam2=parameter(2); q1=parameter(3); gamma=parameter(4); nu=parameter(5); q2=1-q1; delta=1;

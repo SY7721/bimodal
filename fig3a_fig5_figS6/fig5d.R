@@ -4,12 +4,12 @@ library(ggplot2)
 
 nn <- 4 # 1, 2, 3, 4
 if (nn == 1){
-  load("promoter width/promoter_width_MEF.Rdata")
+  load("promoter_width/promoter_width_MEF.Rdata")
   promoter_width <- promoter_width_MEF
   group1_name <- "cross-talk"
   group2_name <- "two-state"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
   extract_genes <- function(sheet) {
     telegraph <- sheet[[1]][!is.na(sheet[[1]])]
     crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -22,12 +22,12 @@ if (nn == 1){
   my_genes1 <- unique(c(c57$telegraph, cast$telegraph))  # telegraph
   y1 <- c(0,75)
 } else if (nn == 2){
-  load("promoter width/promoter_width_ESC.Rdata")
+  load("promoter_width/promoter_width_ESC.Rdata")
   promoter_width <- promoter_width_ESC
   group1_name <- "cross-talk"
   group2_name <- "two-state"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     telegraph <- sheet[[1]][!is.na(sheet[[1]])]
     crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -40,12 +40,12 @@ if (nn == 1){
   my_genes1 <- unique(c(c57$telegraph, cast$telegraph))  # telegraph
   y1 <- c(0,80)
 } else if (nn == 3){
-  load("promoter width/promoter_width_MEF.Rdata")
+  load("promoter_width/promoter_width_MEF.Rdata")
   promoter_width <- promoter_width_MEF
   group1_name <- "bimodal"
   group2_name <- "unimodal"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])
@@ -59,12 +59,12 @@ if (nn == 1){
   my_genes1 <- unique(c(c57$unimodal, cast$unimodal))  # unimodal
   y1 <- c(0,75)
 } else if (nn == 4){
-  load("promoter width/promoter_width_ESC.Rdata")
+  load("promoter_width/promoter_width_ESC.Rdata")
   promoter_width <- promoter_width_ESC
   group1_name <- "bimodal"
   group2_name <- "unimodal"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])

@@ -1,4 +1,3 @@
-
 function S8 = crosstalk_threestate(parameter, N1)
 lam =parameter(1);  kappa1 = parameter(2); kappa2 = parameter(3); q1 = parameter(4); gamma = parameter(5); nu = parameter(6); delta = 1; 
 q2=1-q1;

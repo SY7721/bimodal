@@ -1,4 +1,3 @@
-
 function S5 = threestate(parameter, N1)
 
  lam1=parameter(1); lam2=parameter(2);  gamma=parameter(3); nu=parameter(4);  delta=1;

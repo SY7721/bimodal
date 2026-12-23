@@ -124,12 +124,10 @@ elseif kk == 2
     writecell(expression, 'tw_c_expression.csv');
     writecell(expression1, 'tw_c_expression1.csv');
 elseif kk == 3
-    xwritecell(expression, 'th_cth_expression.csv');
+    writecell(expression, 'th_cth_expression.csv');
     writecell(expression1, 'th_cth_expression1.csv');
 elseif kk == 4
     writecell(expression, 'c_cth_expression.csv');
     writecell(expression1, 'c_cth_expression1.csv');
 end
     
-
-

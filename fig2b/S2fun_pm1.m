@@ -1,5 +1,5 @@
 function S2 = S2fun_pm1(b2)
-%%%%¼«´óËÆÈ»
+%%%%æå¤§ä¼¼ç„¶
 
 
 global tdata xdata  tt
@@ -67,7 +67,7 @@ end
 
 
 
-%% ÊıÖµ¼ÆËã
+%% æ•°å€¼è®¡ç®—
 
 %% plot result of the integration
 % figure(2)
@@ -77,7 +77,7 @@ end
 %  hold off
 % drawnow
 
-%%¼«´óËÆÈ»
+%%æå¤§ä¼¼ç„¶
 S0 = 0;
 for i = 1:length(tdata)     
        S0 = S0 - tt(i).*log(x(i)+1e-17);
@@ -89,7 +89,3 @@ else
 end
 
 end
-
-
-
-

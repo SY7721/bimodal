@@ -1,4 +1,3 @@
-
 #BiocManager::install("readxl")
 library(readxl)
 library(dplyr)
@@ -6,12 +5,24 @@ library(ggplot2)
 library(tidyr)
 library(stringr)
 
-df_BP <- read_excel("only_E.xlsx", 
-                    sheet = "BP")  
-df_CC <- read_excel("only_E.xlsx", 
-                    sheet = "CC")
-df_MF <- read_excel("only_E.xlsx", 
-                    sheet = "MF")  
+# GO and KEGG enrichment tables exported from DAVID
+nn <- 1  # 1-2: Fig 3a; 3-6: Fig 5a; 7-10: Fig S6
+file_list <- c("only_F.xlsx",                    # 1: bimodal genes specific to fibroblasts
+               "only_E.xlsx",                    # 2: bimodal genes specific to ES cells
+               "F cast bimodal twostate.xlsx",   # 3: slow-switching genes, fibroblasts CAST
+               "F cast bimodal crosstalk.xlsx",  # 4: fast-switching genes, fibroblasts CAST
+               "E cast bimodal twostate.xlsx",   # 5: slow-switching genes, ES cells CAST
+               "E cast bimodal crosstalk.xlsx",  # 6: fast-switching genes, ES cells CAST
+               "F c57 bimodal twostate.xlsx",    # 7: slow-switching genes, fibroblasts C57
+               "F c57 bimodal crosstalk.xlsx",   # 8: fast-switching genes, fibroblasts C57
+               "E c57 bimodal twostate.xlsx",    # 9: slow-switching genes, ES cells C57
+               "E c57 bimodal crosstalk.xlsx")   # 10: fast-switching genes, ES cells C57
+file_name <- file_list[nn]
+plot_title <- sub("\\.xlsx$", "", file_name)
+
+df_BP <- read_excel(file_name, sheet = "BP")
+df_CC <- read_excel(file_name, sheet = "CC")
+df_MF <- read_excel(file_name, sheet = "MF")
 
 df_BP <- df_BP %>% mutate(Ontology = "BP")
 df_CC <- df_CC %>% mutate(Ontology = "CC")
@@ -80,7 +91,7 @@ p_no_labels <- ggplot(go_df_filtered, aes(x = logP, y = Term_clean, fill = Ontol
                                "MF" = "MF")) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
   labs(x = "-Log10(P value)", y = NULL,
-       title = "cast_only_E") +
+       title = plot_title) +
   theme_minimal() +
   theme(
     strip.text = element_blank(), 
@@ -108,55 +119,57 @@ p_no_labels <- ggplot(go_df_filtered, aes(x = logP, y = Term_clean, fill = Ontol
 print(p_no_labels)
 
 
-### KEGG
-kegg_df <- read_excel("only_E.xlsx", 
-                      sheet = "KEGG") 
-names(kegg_df)
-kegg_clean <- kegg_df %>%
-  mutate(
-    PValue = as.numeric(`P-Value`),
-    Benjamini = as.numeric(Benjamini),
-    Count = as.numeric(Count),
-    FoldEnrichment = as.numeric(`Fold Enrichment`),
-    logP = -log10(PValue),
-    Pathway = ifelse(grepl(":", Term), 
-                     sub(".*:", "", Term), 
-                     Term),
-    Pathway = str_wrap(Pathway, width = 35)
-  ) %>%
-  filter(!is.na(PValue), !is.na(Benjamini), !is.na(Count)) %>%
-  filter(Benjamini < 0.05) %>%
-  arrange(Benjamini) %>%
-  slice_head(n = 20) %>%
-  mutate(Pathway = factor(Pathway, levels = rev(Pathway)))
+### KEGG (some small gene sets have no KEGG table or no significant pathway)
+if ("KEGG" %in% excel_sheets(file_name)) {
+  kegg_df <- read_excel(file_name, sheet = "KEGG") 
+  names(kegg_df)
+  kegg_clean <- kegg_df %>%
+    mutate(
+      PValue = as.numeric(`P-Value`),
+      Benjamini = as.numeric(Benjamini),
+      Count = as.numeric(Count),
+      FoldEnrichment = as.numeric(`Fold Enrichment`),
+      logP = -log10(PValue),
+      Pathway = ifelse(grepl(":", Term), 
+                       sub(".*:", "", Term), 
+                       Term),
+      Pathway = str_wrap(Pathway, width = 35)
+    ) %>%
+    filter(!is.na(PValue), !is.na(Benjamini), !is.na(Count)) %>%
+    filter(Benjamini < 0.05) %>%
+    arrange(Benjamini) %>%
+    slice_head(n = 20) %>%
+    mutate(Pathway = factor(Pathway, levels = rev(Pathway)))
 
-print(kegg_clean[, c("Pathway", "logP", "Count", "FoldEnrichment", "Benjamini")])
-p <- ggplot(kegg_clean, aes(x = FoldEnrichment, y = Pathway)) +
-  geom_point(aes(size = Count, color = logP), alpha = 0.8) +
-  scale_color_gradient(low = "#4DBBD5",   
-                       high = "#E64B35", 
-                       name = "-Log10(P value)") +
-  scale_size_continuous(name = "Gene Count", 
-                        range = c(3, 12)) +
-  geom_vline(xintercept = 1, linetype = "dashed", color = "grey50", linewidth = 0.5) +
-  labs(x = "Fold Enrichment", y = NULL,
-       title = "cast_only_E") +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
-    axis.text.y = element_text(size = 10, color = "black"),
-    axis.ticks.y = element_blank(),
-    axis.text.x = element_text(size = 10),
-    axis.title.x = element_text(size = 12, face = "bold"),
-    panel.grid.major.y = element_blank(),  
-    panel.grid.minor.y = element_blank(),
-    panel.grid.major.x = element_line(color = "grey85", linewidth = 0.3),
-    legend.position = "right",
-    legend.title = element_text(size = 10, face = "bold"),
-    legend.text = element_text(size = 9),
-    legend.key.size = unit(0.6, "cm"),
-    legend.box = "vertical"
-  )
+  if (nrow(kegg_clean) > 0) {
+    print(kegg_clean[, c("Pathway", "logP", "Count", "FoldEnrichment", "Benjamini")])
+    p <- ggplot(kegg_clean, aes(x = FoldEnrichment, y = Pathway)) +
+      geom_point(aes(size = Count, color = logP), alpha = 0.8) +
+      scale_color_gradient(low = "#4DBBD5",   
+                           high = "#E64B35", 
+                           name = "-Log10(P value)") +
+      scale_size_continuous(name = "Gene Count", 
+                            range = c(3, 12)) +
+      geom_vline(xintercept = 1, linetype = "dashed", color = "grey50", linewidth = 0.5) +
+      labs(x = "Fold Enrichment", y = NULL,
+           title = plot_title) +
+      theme_minimal() +
+      theme(
+        plot.title = element_text(hjust = 0.5, size = 16, face = "bold"),
+        axis.text.y = element_text(size = 10, color = "black"),
+        axis.ticks.y = element_blank(),
+        axis.text.x = element_text(size = 10),
+        axis.title.x = element_text(size = 12, face = "bold"),
+        panel.grid.major.y = element_blank(),  
+        panel.grid.minor.y = element_blank(),
+        panel.grid.major.x = element_line(color = "grey85", linewidth = 0.3),
+        legend.position = "right",
+        legend.title = element_text(size = 10, face = "bold"),
+        legend.text = element_text(size = 9),
+        legend.key.size = unit(0.6, "cm"),
+        legend.box = "vertical"
+      )
 
-print(p)
-
+    print(p)
+  }
+}

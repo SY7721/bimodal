@@ -1,4 +1,3 @@
-
 library(readxl)
 library(dplyr)
 library(stringr)
@@ -27,8 +26,8 @@ if (nn == 1){
     format = "BED",
     extraCols = extraCols_narrowPeak
   )
-sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
 extract_genes <- function(sheet) {
   telegraph <- sheet[[1]][!is.na(sheet[[1]])]
   crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -48,8 +47,8 @@ my_genes1 <- unique(c(c57$telegraph, cast$telegraph))  # telegraph
     format = "BED",
     extraCols = extraCols_narrowPeak
   )
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
 extract_genes <- function(sheet) {
   telegraph <- sheet[[1]][!is.na(sheet[[1]])]
   crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -69,8 +68,8 @@ my_genes1 <- unique(c(c57$telegraph, cast$telegraph))  # telegraph}
     format = "BED",
     extraCols = extraCols_narrowPeak
   )
-sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
 extract_genes <- function(sheet) {
   bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                sheet[[3]][!is.na(sheet[[3]])])
@@ -91,8 +90,8 @@ my_genes1 <- unique(c(c57$unimodal, cast$unimodal))  # unimodal
     format = "BED",
     extraCols = extraCols_narrowPeak
   )
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])
@@ -152,6 +151,7 @@ h3k4me3_region_gr <- keepStandardChromosomes(
   pruning.mode = "coarse"
 )
 
+# Not included here; download it from https://www.gencodegenes.org/mouse/release_M25.html
 gencode_gtf <- import("gencode.vM25.annotation.gtf.gz")
 seqlevelsStyle(gencode_gtf) <- "UCSC"
 tx_gr <- gencode_gtf[gencode_gtf$type == "transcript"]
@@ -295,7 +295,7 @@ result <- tss_result %>%
     .groups = "drop"
   ) %>%
   mutate(
-    group = factor(group, levels = c("cross-talk", "two-state")),
+    group = factor(group, levels = c(group1_name, group2_name)),
     has_h3k4me3 = as.logical(has_h3k4me3)
   )
 
@@ -345,13 +345,3 @@ p_all <- ggplot(
     axis.text = element_text(size = 11)
   )
 print(p_all)
-
-
-
-
-
-
-
-
-
-

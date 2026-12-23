@@ -1,4 +1,3 @@
-
 library(readxl)
 library(dplyr)
 library(tidyr)
@@ -24,8 +23,8 @@ if (nn == 1){
     stringsAsFactors = FALSE,
     check.names = FALSE
   )
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
   extract_genes <- function(sheet) {
     telegraph <- sheet[[1]][!is.na(sheet[[1]])]
     crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -47,8 +46,8 @@ if (nn == 1){
     stringsAsFactors = FALSE,
     check.names = FALSE
   )
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     telegraph <- sheet[[1]][!is.na(sheet[[1]])]
     crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -70,8 +69,8 @@ if (nn == 1){
     stringsAsFactors = FALSE,
     check.names = FALSE
   )
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])
@@ -94,8 +93,8 @@ if (nn == 1){
     stringsAsFactors = FALSE,
     check.names = FALSE
   )
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])
@@ -365,4 +364,3 @@ p_mean_strength <- ggplot(
   )
 
 p_mean_strength
-

@@ -1,5 +1,3 @@
-
-
 library(readxl)
 library(ggplot2)
 library(ggpubr)
@@ -12,8 +10,8 @@ nn <- 1 # 1, 2, 3, 4
 if (nn == 1){
   group1_name <- "cross-talk"
   group2_name <- "two-state"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
   extract_genes <- function(sheet) {
     telegraph <- sheet[[1]][!is.na(sheet[[1]])]
     crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -27,8 +25,8 @@ if (nn == 1){
 } else if (nn == 2){
   group1_name <- "cross-talk"
   group2_name <- "two-state"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     telegraph <- sheet[[1]][!is.na(sheet[[1]])]
     crosstalk <- sheet[[3]][!is.na(sheet[[3]])]
@@ -42,8 +40,8 @@ if (nn == 1){
 } else if (nn == 3){
   group1_name <- "bimodal"
   group2_name <- "unimodal"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "F c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "F cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "F c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "F cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])
@@ -58,8 +56,8 @@ if (nn == 1){
 } else if (nn == 4){
   group1_name <- "bimodal"
   group2_name <- "unimodal"
-  sheet_c57 <- read_excel("gene name.xlsx", sheet = "E c57")
-  sheet_cast <- read_excel("gene name.xlsx", sheet = "E cast")
+  sheet_c57 <- read_excel("../data/gene_names.xlsx", sheet = "E c57")
+  sheet_cast <- read_excel("../data/gene_names.xlsx", sheet = "E cast")
   extract_genes <- function(sheet) {
     bimodal <- c(sheet[[1]][!is.na(sheet[[1]])], 
                  sheet[[3]][!is.na(sheet[[3]])])
@@ -78,15 +76,15 @@ promoter_feature_c <-  data.frame(gene = my_genes)
 promoter_feature_t <-  data.frame(gene = my_genes1)
 
 
-promofile = list.files('EPD data',pattern="mouse.*.bed")
+promofile = list.files('EPD_data',pattern="mouse.*.bed")
 for (i in 1:length(promofile)){
-  data <- read.table(paste0("EPD data/",promofile[i]),sep ='\t',header = FALSE)
+  data <- read.table(paste0("EPD_data/",promofile[i]),sep ='\t',header = FALSE)
   data$V4 = str_replace(data$V4, "_1","")
   data = data[c('V4',"V5")]
   promoter_feature_c = merge(promoter_feature_c,data,by.x = "gene",by.y = "V4",all.x = TRUE) 
 }
 for (i in 1:length(promofile)){
-  data <- read.table(paste0("EPD data/",promofile[i]),sep ='\t',header = FALSE)
+  data <- read.table(paste0("EPD_data/",promofile[i]),sep ='\t',header = FALSE)
   data$V4 = str_replace(data$V4, "_1","")
   data = data[c('V4',"V5")]
   promoter_feature_t = merge(promoter_feature_t,data,by.x = "gene",by.y = "V4",all.x = TRUE) 
